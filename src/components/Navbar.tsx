@@ -1,9 +1,16 @@
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const menuItems = [
     { name: "Projetos & Campanhas", href: "#projetos" },
@@ -51,18 +58,38 @@ const Navbar = () => {
           </div>
 
           {/* Desktop Menu */}
-          <div className="hidden lg:flex lg:items-center lg:space-x-1">
-            {menuItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                onClick={(e) => handleClick(e, item.href)}
-                className="px-3 py-2 rounded-lg text-sm font-medium transition-all hover:bg-white/20"
-                style={{ color: '#A6A3DA' }}
+          <div className="hidden lg:flex lg:items-center">
+            <DropdownMenu open={dropdownOpen} onOpenChange={setDropdownOpen}>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="px-4 py-2 rounded-lg text-base font-medium transition-all hover:bg-white/20 flex items-center gap-2"
+                  style={{ color: '#A6A3DA' }}
+                >
+                  Meus Trabalhos
+                  <ChevronDown className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent 
+                className="w-64 z-50 bg-card border-border"
+                align="end"
               >
-                {item.name}
-              </a>
-            ))}
+                {menuItems.map((item) => (
+                  <DropdownMenuItem
+                    key={item.name}
+                    onClick={(e) => {
+                      const anchor = document.createElement('a');
+                      anchor.href = item.href;
+                      handleClick(e as any, item.href);
+                      setDropdownOpen(false);
+                    }}
+                    className="cursor-pointer py-3 px-4 text-foreground hover:bg-muted focus:bg-muted"
+                  >
+                    {item.name}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
 
           {/* Mobile Menu Button */}
