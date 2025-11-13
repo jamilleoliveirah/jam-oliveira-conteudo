@@ -44,7 +44,7 @@ const EbooksSection = () => {
                     <h3 className="text-lg font-semibold mb-4 text-foreground">
                       {ebook.title}
                     </h3>
-                    <a href={ebook.url} target="_blank" rel="noopener noreferrer" className="inline-block bg-secondary text-secondary-foreground px-5 py-2.5 rounded-full hover:shadow-lime shadow-sm-colored transition-all duration-300 text-sm font-medium mt-auto hover:scale-105">
+                    <a href={ebook.url} target="_blank" rel="noopener noreferrer" className="inline-block bg-secondary px-5 py-2.5 rounded-full hover:shadow-lime shadow-sm-colored transition-all duration-300 text-sm font-medium mt-auto hover:scale-105" style={{ color: '#A6A3DA' }}>
                       Visualizar PDF
                     </a>
                   </div>

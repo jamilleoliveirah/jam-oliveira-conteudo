@@ -129,7 +129,7 @@ const BlogSection = () => {
                           <img src={post.image} alt={post.title} className="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500" />
                         </div>
                         <div className="p-5">
-                          <span className="inline-block text-xs font-semibold px-3 py-1.5 rounded-full bg-secondary text-secondary-foreground mb-3 shadow-sm">
+                          <span className="inline-block text-xs font-semibold px-3 py-1.5 rounded-full bg-secondary mb-3 shadow-sm" style={{ color: '#A6A3DA' }}>
                             {post.category}
                           </span>
                           <h3 className="text-lg font-semibold mb-2 text-foreground group-hover:text-primary transition-colors">
