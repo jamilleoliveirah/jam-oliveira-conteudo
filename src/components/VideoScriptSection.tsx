@@ -2,7 +2,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 const VideoScriptSection = () => {
   return <>
       <div className="section-divider"></div>
-      <section className="bg-muted section-padding animate-fade-in relative overflow-hidden">
+      <section className="bg-background section-padding animate-fade-in relative overflow-hidden">
         <div className="max-w-6xl mx-auto relative z-10">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground">
