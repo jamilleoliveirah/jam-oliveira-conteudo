@@ -1,5 +1,9 @@
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { FileText } from "lucide-react";
+
 const EbooksSection = () => {
+  const isMobile = useIsMobile();
   const ebooks = [{
     title: "Hand Talk",
     url: "https://drive.google.com/file/d/1nVRg4ulmHP4MTCqiJdRzSILHoUUMsizY/view?usp=drive_link",
@@ -38,7 +42,21 @@ const EbooksSection = () => {
             {ebooks.map((ebook, index) => <CarouselItem key={index} className="md:basis-1/3">
                 <div className="bg-card rounded-2xl overflow-hidden shadow-md-colored hover-lift border-2 border-accent/30 hover:border-secondary mx-2 h-full flex flex-col hover:shadow-lime">
                   <div className="aspect-[3/4] bg-muted flex-shrink-0">
-                    <iframe src={ebook.embedUrl} className="w-full h-full" allow="autoplay" title={ebook.title} />
+                    {isMobile ? (
+                      <a 
+                        href={ebook.url} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="w-full h-full flex flex-col items-center justify-center gap-4 hover:bg-muted/80 transition-colors"
+                      >
+                        <FileText size={64} className="text-muted-foreground" />
+                        <span className="text-sm text-muted-foreground px-4 text-center">
+                          Toque para visualizar o PDF
+                        </span>
+                      </a>
+                    ) : (
+                      <iframe src={ebook.embedUrl} className="w-full h-full" allow="autoplay" title={ebook.title} />
+                    )}
                   </div>
                   <div className="p-6 flex flex-col flex-grow">
                     <h3 className="text-lg font-semibold mb-4 text-foreground">
