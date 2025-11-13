@@ -71,8 +71,9 @@ const Navbar = () => {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent 
-                className="w-64 z-50 bg-card border-border"
+                className="w-64 z-50 border-0"
                 align="end"
+                style={{ backgroundColor: '#ECEB67' }}
               >
                 {menuItems.map((item) => (
                   <DropdownMenuItem
@@ -83,7 +84,8 @@ const Navbar = () => {
                       handleClick(e as any, item.href);
                       setDropdownOpen(false);
                     }}
-                    className="cursor-pointer py-3 px-4 text-foreground hover:bg-muted focus:bg-muted"
+                    className="cursor-pointer py-3 px-4 hover:bg-white/20 focus:bg-white/20"
+                    style={{ color: '#A6A3DA' }}
                   >
                     {item.name}
                   </DropdownMenuItem>
