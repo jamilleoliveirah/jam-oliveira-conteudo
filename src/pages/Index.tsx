@@ -1,3 +1,4 @@
+import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ProjectsSection from "@/components/ProjectsSection";
 import GaadCampaign from "@/components/GaadCampaign";
@@ -12,16 +13,33 @@ import Footer from "@/components/Footer";
 const Index = () => {
   return (
     <div className="min-h-screen">
-      <Hero />
-      <ProjectsSection />
-      <GaadCampaign />
-      <BlogSection />
-      <EditorialSection />
-      <EmailMarketingSection />
-      <VideoScriptSection />
-      <EbooksSection />
-      <SocialMediaSection />
-      <Footer />
+      <Navbar />
+      <div className="pt-16">
+        <Hero />
+        <div id="projetos">
+          <ProjectsSection />
+          <GaadCampaign />
+        </div>
+        <div id="blog">
+          <BlogSection />
+        </div>
+        <div id="editoriais">
+          <EditorialSection />
+        </div>
+        <div id="email-marketing">
+          <EmailMarketingSection />
+        </div>
+        <div id="video-script">
+          <VideoScriptSection />
+        </div>
+        <div id="ebooks">
+          <EbooksSection />
+        </div>
+        <div id="redes-sociais">
+          <SocialMediaSection />
+        </div>
+        <Footer />
+      </div>
     </div>
   );
 };
