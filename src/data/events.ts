@@ -1,3 +1,7 @@
+import webinarLanding from "@/assets/events/webinar-mes-libras.png.asset.json";
+import linkPlanning from "@/assets/events/link-planejamento.png.asset.json";
+import linkSchedule from "@/assets/events/link-cronograma.png.asset.json";
+
 export type EventImage = { url: string; alt: string };
 export type EventVideo = { url: string; title: string };
 export type EventProject = {
@@ -36,8 +40,15 @@ export const eventProjects: EventProject[] = [
     ],
     mediaTitle: "Registros do Link Festival",
     mediaCategories: ["Imagens das edições do evento.", "Vídeos de cobertura e registros dos bastidores.", "Peças de comunicação e divulgação.", "Links para páginas ou materiais relacionados ao projeto."],
-    images: [],
-    videos: [],
+    images: [
+      { url: linkPlanning.url, alt: "Link Festival — acompanhamento do plano de comunicação" },
+      { url: linkSchedule.url, alt: "Link Festival — cronograma de comunicação de outubro de 2026" },
+    ],
+    videos: [
+      { url: "https://www.instagram.com/handtalkbr/reel/DbtZg6UpdVr/", title: "Link Festival — registro 1" },
+      { url: "https://www.instagram.com/handtalkbr/reel/DdUDfTlgLB1/", title: "Link Festival — registro 2" },
+      { url: "https://www.instagram.com/handtalkbr/reel/DdbsUpsiG5Q/", title: "Link Festival — registro 3" },
+    ],
     links: [],
   },
   {
@@ -61,8 +72,11 @@ export const eventProjects: EventProject[] = [
     ],
     mediaTitle: "Hand Talk + Inclua",
     mediaCategories: ["Imagem principal da landing page do webinar.", "Vídeo completo ou trecho do webinar incorporado por link.", "Peças de divulgação da campanha.", "Registros dos participantes e materiais complementares."],
-    images: [],
-    videos: [],
+    images: [{ url: webinarLanding.url, alt: "Landing page do webinar Hand Talk + Inclua — Intérprete de Libras nas empresas" }],
+    videos: [
+      { url: "https://www.instagram.com/p/DYFH4XhCAYf/", title: "Webinar Hand Talk + Inclua — publicação 1" },
+      { url: "https://www.instagram.com/p/DW9GXOjCQBG/", title: "Webinar Hand Talk + Inclua — publicação 2" },
+    ],
     links: [],
   },
 ];

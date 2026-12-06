@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight, ExternalLink, Image, Maximize2, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import type { EventProject } from "@/data/events";
 import { getEventVideoSource } from "@/lib/event-video";
 
@@ -29,24 +30,33 @@ const EventMedia = ({ project }: { project: EventProject }) => {
         </div>
       )}
 
-      {project.videos.map((video) => {
-        const source = getEventVideoSource(video.url);
-        if (!source) return null;
-        return <figure key={video.url} className="space-y-2">
-          <div className="aspect-video overflow-hidden rounded-lg border-2 border-accent/30 bg-muted">
-            {source.type === "video" ? <video controls preload="metadata" src={source.url} aria-label={video.title} className="h-full w-full object-contain" /> :
-              <iframe src={source.url} title={video.title} className="w-full h-full" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />}
-          </div>
-          <figcaption className="text-sm text-muted-foreground">{video.title}</figcaption>
-        </figure>;
-      })}
-
       {project.images.length > 0 && <div className="grid grid-cols-2 gap-3">
         {project.images.map((image, index) => <Button key={image.url} variant="ghost" aria-label={`Ampliar: ${image.alt}`} onClick={() => setSelected(index)} className={`${index === 0 ? "col-span-2 aspect-[4/3]" : "aspect-square"} group relative h-auto w-full overflow-hidden rounded-lg border-2 border-accent/30 p-0 hover:border-secondary`}>
           <img src={image.url} alt={image.alt} loading="lazy" className="h-full w-full object-contain bg-accent/10" />
           <span className="absolute bottom-3 right-3 rounded-md bg-background p-2 text-primary shadow-sm-colored"><Maximize2 className="h-4 w-4" /></span>
         </Button>)}
       </div>}
+
+      {project.videos.length > 0 && <Carousel className="w-full min-w-0" opts={{ align: "start" }}>
+        <CarouselContent>
+        {project.videos.map((video) => {
+        const source = getEventVideoSource(video.url);
+        if (!source) return null;
+        return <CarouselItem key={video.url}><figure className="space-y-2">
+          <div className={`${source.type === "instagram" ? "h-[560px]" : "aspect-video"} overflow-hidden rounded-lg border-2 border-accent/30 bg-card`}>
+            {source.type === "video" ? <video controls preload="metadata" src={source.url} aria-label={video.title} className="h-full w-full object-contain" /> :
+              <iframe src={source.url} title={video.title} className="w-full h-full" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />}
+          </div>
+          <figcaption className="text-sm text-muted-foreground">{video.title}</figcaption>
+          {source.type === "instagram" && <Button variant="link" asChild className="px-0"><a href={video.url} target="_blank" rel="noopener noreferrer">Ver no Instagram<ExternalLink className="ml-2 h-4 w-4" /></a></Button>}
+        </figure></CarouselItem>;
+      })}
+        </CarouselContent>
+        <div className="flex justify-end gap-2 mt-3">
+          <CarouselPrevious className="static translate-y-0" aria-label={`Publicação anterior — ${project.mediaTitle}`} />
+          <CarouselNext className="static translate-y-0" aria-label={`Próxima publicação — ${project.mediaTitle}`} />
+        </div>
+      </Carousel>}
 
       {project.links.length > 0 && <div className="flex flex-col items-start gap-2">
         {project.links.map((link) => <Button key={link.url} variant="link" asChild className="h-auto whitespace-normal px-0 text-left"><a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}<ExternalLink className="ml-2 h-4 w-4 shrink-0" /></a></Button>)}
@@ -56,7 +66,7 @@ const EventMedia = ({ project }: { project: EventProject }) => {
         <DialogContent className="w-[94vw] max-w-5xl max-h-[92dvh] overflow-auto rounded-lg p-4 pt-12" aria-describedby={undefined}>
           <DialogTitle className="sr-only">{activeImage?.alt || project.mediaTitle}</DialogTitle>
           {activeImage && <>
-            <img src={activeImage.url} alt={activeImage.alt} className="mx-auto max-h-[70dvh] w-full object-contain" />
+            <img src={activeImage.url} alt={activeImage.alt} className="mx-auto h-auto w-full" />
             <div className="flex items-center justify-between gap-3">
               <Button variant="outline" size="icon" aria-label="Imagem anterior" disabled={selected === 0} onClick={() => setSelected((index) => index === null ? null : Math.max(0, index - 1))}><ArrowLeft className="h-4 w-4" /></Button>
               <p className="text-sm text-center text-muted-foreground">{activeImage.alt}<span className="block mt-1">{(selected ?? 0) + 1} / {project.images.length}</span></p>
