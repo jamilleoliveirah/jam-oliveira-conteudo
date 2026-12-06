@@ -1,0 +1,72 @@
+import { useState } from "react";
+import { ArrowLeft, ArrowRight, ExternalLink, Image, Maximize2, Play } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import type { EventProject } from "@/data/events";
+import { getEventVideoSource } from "@/lib/event-video";
+
+const EventMedia = ({ project }: { project: EventProject }) => {
+  const [selected, setSelected] = useState<number | null>(null);
+  const activeImage = selected === null ? undefined : project.images[selected];
+  const hasMedia = project.images.length > 0 || project.videos.length > 0;
+
+  return (
+    <div className="min-w-0 space-y-5">
+      {!hasMedia && (
+        <div className="rounded-lg border-2 border-accent/30 overflow-hidden">
+          <div className="aspect-[4/3] bg-accent/15 flex flex-col items-center justify-center gap-5 px-6 text-center">
+            <div className="flex items-center gap-4 text-primary/60" aria-hidden="true">
+              <Image className="h-9 w-9" strokeWidth={1.25} />
+              <span className="h-8 w-px bg-primary/20" />
+              <Play className="h-9 w-9" strokeWidth={1.25} />
+            </div>
+            <p className="text-xl font-semibold text-primary">{project.mediaTitle}</p>
+            <span className="text-sm text-muted-foreground">Acervo em breve</span>
+          </div>
+          <ul className="divide-y divide-accent/25 px-5 bg-background">
+            {project.mediaCategories.map((category) => <li key={category} className="py-4 text-sm leading-relaxed text-muted-foreground">{category}</li>)}
+          </ul>
+        </div>
+      )}
+
+      {project.videos.map((video) => {
+        const source = getEventVideoSource(video.url);
+        if (!source) return null;
+        return <figure key={video.url} className="space-y-2">
+          <div className="aspect-video overflow-hidden rounded-lg border-2 border-accent/30 bg-muted">
+            {source.type === "video" ? <video controls preload="metadata" src={source.url} aria-label={video.title} className="h-full w-full object-contain" /> :
+              <iframe src={source.url} title={video.title} className="w-full h-full" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />}
+          </div>
+          <figcaption className="text-sm text-muted-foreground">{video.title}</figcaption>
+        </figure>;
+      })}
+
+      {project.images.length > 0 && <div className="grid grid-cols-2 gap-3">
+        {project.images.map((image, index) => <Button key={image.url} variant="ghost" aria-label={`Ampliar: ${image.alt}`} onClick={() => setSelected(index)} className={`${index === 0 ? "col-span-2 aspect-[4/3]" : "aspect-square"} group relative h-auto w-full overflow-hidden rounded-lg border-2 border-accent/30 p-0 hover:border-secondary`}>
+          <img src={image.url} alt={image.alt} loading="lazy" className="h-full w-full object-contain bg-accent/10" />
+          <span className="absolute bottom-3 right-3 rounded-md bg-background p-2 text-primary shadow-sm-colored"><Maximize2 className="h-4 w-4" /></span>
+        </Button>)}
+      </div>}
+
+      {project.links.length > 0 && <div className="flex flex-col items-start gap-2">
+        {project.links.map((link) => <Button key={link.url} variant="link" asChild className="h-auto whitespace-normal px-0 text-left"><a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}<ExternalLink className="ml-2 h-4 w-4 shrink-0" /></a></Button>)}
+      </div>}
+
+      <Dialog open={!!activeImage} onOpenChange={(open) => { if (!open) setSelected(null); }}>
+        <DialogContent className="w-[94vw] max-w-5xl max-h-[92dvh] overflow-auto rounded-lg p-4 pt-12" aria-describedby={undefined}>
+          <DialogTitle className="sr-only">{activeImage?.alt || project.mediaTitle}</DialogTitle>
+          {activeImage && <>
+            <img src={activeImage.url} alt={activeImage.alt} className="mx-auto max-h-[70dvh] w-full object-contain" />
+            <div className="flex items-center justify-between gap-3">
+              <Button variant="outline" size="icon" aria-label="Imagem anterior" disabled={selected === 0} onClick={() => setSelected((index) => index === null ? null : Math.max(0, index - 1))}><ArrowLeft className="h-4 w-4" /></Button>
+              <p className="text-sm text-center text-muted-foreground">{activeImage.alt}<span className="block mt-1">{(selected ?? 0) + 1} / {project.images.length}</span></p>
+              <Button variant="outline" size="icon" aria-label="Próxima imagem" disabled={selected === project.images.length - 1} onClick={() => setSelected((index) => index === null ? null : Math.min(project.images.length - 1, index + 1))}><ArrowRight className="h-4 w-4" /></Button>
+            </div>
+          </>}
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+};
+
+export default EventMedia;

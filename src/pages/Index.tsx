@@ -5,6 +5,7 @@ import GaadCampaign from "@/components/GaadCampaign";
 import BlogSection from "@/components/BlogSection";
 import EditorialSection from "@/components/EditorialSection";
 import EmailMarketingSection from "@/components/EmailMarketingSection";
+import EventsSection from "@/components/EventsSection";
 import VideoScriptSection from "@/components/VideoScriptSection";
 import EbooksSection from "@/components/EbooksSection";
 import SocialMediaSection from "@/components/SocialMediaSection";
@@ -28,6 +29,9 @@ const Index = () => {
         </div>
         <div id="email-marketing">
           <EmailMarketingSection />
+        </div>
+        <div id="eventos">
+          <EventsSection />
         </div>
         <div id="video-script">
           <VideoScriptSection />

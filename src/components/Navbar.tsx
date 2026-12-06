@@ -17,6 +17,7 @@ const Navbar = () => {
     { name: "Blog | SEO", href: "#blog" },
     { name: "Editoriais", href: "#editoriais" },
     { name: "E-mail Marketing", href: "#email-marketing" },
+    { name: "Eventos", href: "#eventos" },
     { name: "Roteirização de Projeto Audiovisual", href: "#video-script" },
     { name: "E-books & Materiais Ricos", href: "#ebooks" },
     { name: "Redes Sociais", href: "#redes-sociais" },
