@@ -41,7 +41,6 @@ const EventMedia = ({ project }: { project: EventProject }) => {
             {source.type === "video" ? <video controls preload="metadata" src={source.url} aria-label={video.title} className="h-full w-full object-contain" /> :
               <iframe src={source.url} title={video.title} className="w-full h-full" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />}
           </div>
-          <figcaption className="min-h-10 text-center text-xs text-muted-foreground">{video.title}</figcaption>
           {source.type === "instagram" && <Button variant="link" asChild className="h-8 w-full px-0 text-xs"><a href={video.url} target="_blank" rel="noopener noreferrer">Ver no Instagram<ExternalLink className="ml-2 h-4 w-4" /></a></Button>}
         </figure></CarouselItem>;
       })}
