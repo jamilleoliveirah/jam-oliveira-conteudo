@@ -240,7 +240,7 @@ const en: typeof pt = {
       email: "Email Marketing",
       events: "Events",
       video: "Audiovisual Project Scriptwriting",
-      ebooks: "E-books & Rich Materials",
+      ebooks: "E-books & Lead magnet",
       social: "Social Media",
     },
   },
@@ -414,7 +414,7 @@ const en: typeof pt = {
       "Creative script development for corporate, educational, and advertising videos",
   },
   ebooks: {
-    title: "E-books & Rich Materials",
+    title: "E-books & Lead magnet",
     subtitle: "Exclusive content and educational materials in various formats",
     tapToView: "Tap to view the PDF",
     viewPdf: "View PDF",
