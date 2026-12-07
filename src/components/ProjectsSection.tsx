@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import htAcademyImage from "@/assets/ht-academy.png";
+import CheckIcon from "@/components/CheckIcon";
 import { useContent } from "@/i18n/content";
 
 const ProjectsSection = () => {
@@ -56,7 +57,7 @@ const ProjectsSection = () => {
             <ul className="space-y-2 text-sm text-muted-foreground">
               {t.projects.bullets.map((bullet, index) => (
                 <li key={index} className="flex items-start">
-                  <span className="text-primary mr-2 mt-1">✓</span>
+                  <CheckIcon className="mr-2" />
                   <span>{bullet}</span>
                 </li>
               ))}

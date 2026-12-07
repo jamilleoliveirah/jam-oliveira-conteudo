@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import CheckIcon from "@/components/CheckIcon";
 import { eventProjects } from "@/data/events";
 import EventMedia from "@/components/EventMedia";
 import { useContent } from "@/i18n/content";
@@ -29,7 +29,7 @@ const EventsSection = () => {
                       <p className="text-sm text-muted-foreground leading-relaxed mb-6">{text.description}</p>
                       <h4 className="text-sm font-bold text-card-foreground mb-4">{t.events.responsibilitiesTitle}</h4>
                       <ul className="space-y-3 text-xs lg:text-sm text-muted-foreground leading-relaxed">
-                        {text.responsibilities.map((responsibility) => <li key={responsibility} className="flex items-start gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded-full bg-secondary p-0.5 text-secondary-foreground" aria-hidden="true" /><span>{responsibility}</span></li>)}
+                        {text.responsibilities.map((responsibility) => <li key={responsibility} className="flex items-start gap-2"><CheckIcon className="mr-1" /><span>{responsibility}</span></li>)}
                       </ul>
                     </div>
                     <EventMedia project={project} />

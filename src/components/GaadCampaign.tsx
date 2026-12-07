@@ -3,6 +3,7 @@ import gaadImage1 from "@/assets/gaad-1.png";
 import gaadImage2 from "@/assets/gaad-2.png";
 import gaadImage3 from "@/assets/gaad-3.png";
 import gaadImage4 from "@/assets/gaad-4.png";
+import CheckIcon from "@/components/CheckIcon";
 import { useContent } from "@/i18n/content";
 
 const GaadCampaign = () => {
@@ -62,7 +63,7 @@ const GaadCampaign = () => {
             <ul className="grid md:grid-cols-2 gap-3 text-sm text-muted-foreground">
               {t.gaad.deliverables.map((deliverable, index) => (
                 <li key={index} className="flex items-start">
-                  <span className="text-primary mr-2 mt-1">✓</span>
+                  <CheckIcon className="mr-2" />
                   <span>{deliverable}</span>
                 </li>
               ))}
