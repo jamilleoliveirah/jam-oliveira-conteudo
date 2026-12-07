@@ -7,38 +7,29 @@ import email3 from "@/assets/email-3.jpg";
 import email4 from "@/assets/email-4.jpg";
 import email5 from "@/assets/email-5.jpg";
 import email6 from "@/assets/email-6.jpg";
+import { useContent } from "@/i18n/content";
+
 const EmailMarketingSection = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const emails = [{
-    src: email1,
-    alt: "E-mail Marketing - Campanha 1"
-  }, {
-    src: email2,
-    alt: "E-mail Marketing - Campanha 2"
-  }, {
-    src: email3,
-    alt: "E-mail Marketing - Campanha 3"
-  }, {
-    src: email4,
-    alt: "E-mail Marketing - Campanha 4"
-  }, {
-    src: email5,
-    alt: "E-mail Marketing - Campanha 5"
-  }, {
-    src: email6,
-    alt: "E-mail Marketing - Campanha 6"
-  }];
+  const t = useContent();
+  const emails = [email1, email2, email3, email4, email5, email6].map(
+    (src, index) => ({
+      src,
+      alt: `${t.email.campaignAltPrefix} ${index + 1}`,
+    })
+  );
+
   return <>
       <div className="section-divider"></div>
       <section className="bg-background section-padding animate-fade-in relative">
         <div className="max-w-4xl mx-auto relative z-10">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground">
-              E-mail Marketing
+              {t.email.title}
             </h2>
             <div className="w-24 h-1.5 bg-secondary mx-auto mb-4 rounded-full"></div>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Campanhas estratégicas de e-mail e fluxos de comunicação e foco em conversão
+              {t.email.subtitle}
             </p>
           </div>
         
@@ -58,7 +49,7 @@ const EmailMarketingSection = () => {
         <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
           <DialogContent className="max-w-[95vw] max-h-[95vh] p-0 overflow-auto">
             {selectedImage && <div className="w-full h-full flex items-start justify-center p-4">
-                <img src={selectedImage} alt="Imagem ampliada" className="w-auto h-auto max-w-none" />
+                <img src={selectedImage} alt={t.common.enlargedAlt} className="w-auto h-auto max-w-none" />
               </div>}
           </DialogContent>
         </Dialog>

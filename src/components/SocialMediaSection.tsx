@@ -7,39 +7,42 @@ import socialLindomarDelgado from "@/assets/social-lindomar-delgado.jpg";
 import socialUnicsum from "@/assets/social-unicsum.jpg";
 import socialLuizViana from "@/assets/social-luiz-viana.jpg";
 import socialCartorio from "@/assets/social-cartorio.jpg";
+import { useContent } from "@/i18n/content";
+
 const SocialMediaSection = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const t = useContent();
   const posts = [{
     image: socialDermacenter,
-    description: "Dermacenter"
+    description: t.social.labels.dermacenter
   }, {
     image: socialGeracaoLarch,
-    description: "Geração Larch"
+    description: t.social.labels.geracaoLarch
   }, {
     image: socialLindomarDelgado,
-    description: "Lindomar Delgado"
+    description: t.social.labels.lindomarDelgado
   }, {
     image: socialUnicsum,
-    description: "Unicsum"
+    description: t.social.labels.unicsum
   }, {
     image: socialLuizViana,
-    description: "Luiz Viana"
+    description: t.social.labels.luizViana
   }, {
     image: socialCartorio,
-    description: "Cartório de Registro Civil"
+    description: t.social.labels.cartorio
   }];
+
   return <>
       <div className="section-divider"></div>
       <section className="bg-background section-padding animate-slide-up relative overflow-hidden">
         <div className="max-w-6xl mx-auto relative z-10">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground">
-              Redes Sociais
+              {t.social.title}
             </h2>
             <div className="w-24 h-1.5 bg-secondary mx-auto mb-4 rounded-full"></div>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Planejamento, Criação e Gestão estratégica de conteúdo para Instagram,
-LinkedIn, Facebook, TikTok, etc.  
+              {t.social.subtitle}
             </p>
           </div>
         
@@ -68,7 +71,7 @@ LinkedIn, Facebook, TikTok, etc.  
         <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
           <DialogContent className="max-w-[95vw] max-h-[95vh] p-0 overflow-auto">
             {selectedImage && <div className="w-full h-full flex items-start justify-center p-4">
-                <img src={selectedImage} alt="Imagem ampliada" className="w-auto h-auto max-w-none" />
+                <img src={selectedImage} alt={t.common.enlargedAlt} className="w-auto h-auto max-w-none" />
               </div>}
           </DialogContent>
         </Dialog>

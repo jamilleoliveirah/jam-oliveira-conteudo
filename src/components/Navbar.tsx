@@ -7,20 +7,37 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useContent } from "@/i18n/content";
+import { useLang } from "@/i18n/lang";
+
+const LanguageButton = ({ className }: { className?: string }) => {
+  const { lang, setLang } = useLang();
+  return (
+    <Button
+      variant="outline"
+      onClick={() => setLang(lang === "pt" ? "en" : "pt")}
+      className={`rounded-full border-2 bg-white font-semibold hover:bg-white/90 ${className ?? ""}`}
+      style={{ borderColor: "#41177E", color: "#41177E" }}
+    >
+      {lang === "pt" ? "EN English" : "PT Português"}
+    </Button>
+  );
+};
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const t = useContent();
 
   const menuItems = [
-    { name: "Projetos & Campanhas", href: "#projetos" },
-    { name: "Blog | SEO", href: "#blog" },
-    { name: "Editoriais", href: "#editoriais" },
-    { name: "E-mail Marketing", href: "#email-marketing" },
-    { name: "Eventos", href: "#eventos" },
-    { name: "Roteirização de Projeto Audiovisual", href: "#video-script" },
-    { name: "E-books & Materiais Ricos", href: "#ebooks" },
-    { name: "Redes Sociais", href: "#redes-sociais" },
+    { name: t.nav.items.projects, href: "#projetos" },
+    { name: t.nav.items.blog, href: "#blog" },
+    { name: t.nav.items.editorials, href: "#editoriais" },
+    { name: t.nav.items.email, href: "#email-marketing" },
+    { name: t.nav.items.events, href: "#eventos" },
+    { name: t.nav.items.video, href: "#video-script" },
+    { name: t.nav.items.ebooks, href: "#ebooks" },
+    { name: t.nav.items.social, href: "#redes-sociais" },
   ];
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -54,12 +71,13 @@ const Navbar = () => {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             >
-              Portfólio
+              {t.nav.brand}
             </a>
           </div>
 
           {/* Desktop Menu */}
-          <div className="hidden lg:flex lg:items-center">
+          <div className="hidden lg:flex lg:items-center gap-3">
+            <LanguageButton className="px-4 py-2 text-sm" />
             <DropdownMenu open={dropdownOpen} onOpenChange={setDropdownOpen}>
               <DropdownMenuTrigger asChild>
                 <Button
@@ -67,7 +85,7 @@ const Navbar = () => {
                   className="px-4 py-2 rounded-lg text-base font-medium transition-all hover:bg-white/20 flex items-center gap-2"
                   style={{ color: '#A6A3DA' }}
                 >
-                  Meus Trabalhos
+                  {t.nav.menuLabel}
                   <ChevronDown className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
@@ -96,7 +114,8 @@ const Navbar = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="lg:hidden">
+          <div className="lg:hidden flex items-center gap-2">
+            <LanguageButton className="px-3 py-1 text-xs" />
             <Button
               variant="ghost"
               size="icon"

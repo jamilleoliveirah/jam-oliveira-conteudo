@@ -3,3 +3,4 @@
 - Event media uses configured image URLs and supported video URLs, never visitor-facing editing controls; this portfolio does not require storage or authentication for publishing curated work.
 - Do not substitute generated imagery for missing event records; keep media spaces reserved until actual materials arrive.
 - Event images and videos share one carousel per project to keep the media column compact; Instagram uses canonical embed URLs with direct publication fallbacks because Instagram controls availability, and tall images retain natural proportions in a scrollable enlargement dialog.
+- All visitor-facing copy comes from the bilingual pt/en dictionaries in src/i18n via useContent and the LangProvider context, so a new string must be added to both dictionaries and keep the content.test.js key-parity test green.

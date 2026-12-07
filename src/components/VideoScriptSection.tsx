@@ -1,72 +1,19 @@
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { useContent } from "@/i18n/content";
+
 const VideoScriptSection = () => {
+  const t = useContent();
   return <>
       <div className="section-divider"></div>
       <section className="bg-background section-padding animate-fade-in relative overflow-hidden">
         <div className="max-w-6xl mx-auto relative z-10">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground">
-              Roteirização de Projeto Audiovisual
+              {t.video.title}
             </h2>
             <div className="w-24 h-1.5 bg-secondary mx-auto mb-4 rounded-full"></div>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Desenvolvimento de roteiros criativos para vídeos institucionais, educacionais e publicitários
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+              {t.video.subtitle}
             </p>
           </div>
         

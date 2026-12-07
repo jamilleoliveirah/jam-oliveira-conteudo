@@ -1,9 +1,11 @@
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { FileText } from "lucide-react";
+import { useContent } from "@/i18n/content";
 
 const EbooksSection = () => {
   const isMobile = useIsMobile();
+  const t = useContent();
   const ebooks = [{
     title: "Hand Talk",
     url: "https://drive.google.com/file/d/1nVRg4ulmHP4MTCqiJdRzSILHoUUMsizY/view?usp=drive_link",
@@ -25,15 +27,16 @@ const EbooksSection = () => {
     url: "https://drive.google.com/file/d/1OpISVxan-aYuTws3hg4sFTJUIRZIeN7S/view?usp=drive_link",
     embedUrl: "https://drive.google.com/file/d/1OpISVxan-aYuTws3hg4sFTJUIRZIeN7S/preview"
   }];
+
   return <>
       <div className="section-divider"></div>
       <section className="bg-background section-padding animate-fade-in relative">
         <div className="max-w-6xl mx-auto relative z-10">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground">E-books & Materiais Ricos</h2>
+            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground">{t.ebooks.title}</h2>
             <div className="w-24 h-1.5 bg-secondary mx-auto mb-4 rounded-full"></div>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Conteúdos exclusivos e materiais educativos em diversos formatos                    
+              {t.ebooks.subtitle}
             </p>
           </div>
         
@@ -51,7 +54,7 @@ const EbooksSection = () => {
                       >
                         <FileText size={64} className="text-muted-foreground" />
                         <span className="text-sm text-muted-foreground px-4 text-center">
-                          Toque para visualizar o PDF
+                          {t.ebooks.tapToView}
                         </span>
                       </a>
                     ) : (
@@ -63,7 +66,7 @@ const EbooksSection = () => {
                       {ebook.title}
                     </h3>
                     <a href={ebook.url} target="_blank" rel="noopener noreferrer" className="inline-block bg-secondary px-5 py-2.5 rounded-full hover:shadow-lime shadow-sm-colored transition-all duration-300 text-sm font-medium mt-auto hover:scale-105" style={{ color: '#A6A3DA' }}>
-                      Visualizar PDF
+                      {t.ebooks.viewPdf}
                     </a>
                   </div>
                 </div>
