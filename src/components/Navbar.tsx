@@ -17,7 +17,7 @@ const LanguageButton = ({ className }: { className?: string }) => {
       variant="outline"
       onClick={() => setLang(lang === "pt" ? "en" : "pt")}
       className={`rounded-full border-2 bg-white font-semibold hover:bg-white/90 ${className ?? ""}`}
-      style={{ borderColor: "#41177E", color: "#41177E" }}
+      style={{ borderColor: "#A6A3DA", color: "#A6A3DA" }}
     >
       {lang === "pt" ? "EN English" : "PT Português"}
     </Button>
