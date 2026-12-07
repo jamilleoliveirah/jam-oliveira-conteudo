@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar";
+import { LangProvider } from "@/i18n/lang";
 import Hero from "@/components/Hero";
 import ProjectsSection from "@/components/ProjectsSection";
 import GaadCampaign from "@/components/GaadCampaign";
@@ -13,6 +14,7 @@ import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
+    <LangProvider>
     <div className="min-h-screen">
       <Navbar />
       <div className="pt-16">
@@ -45,6 +47,7 @@ const Index = () => {
         <Footer />
       </div>
     </div>
+    </LangProvider>
   );
 };
 
