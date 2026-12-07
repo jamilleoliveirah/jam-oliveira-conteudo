@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "d2f7dacf-2a24-4ff7-af69-f6173455de06",
-  "project_id": "e490eab3-29ef-4dd4-bc1d-b7d2bc022d84",
-  "url": "/__l5e/assets-v1/d2f7dacf-2a24-4ff7-af69-f6173455de06/webinar-mes-libras.png",
-  "r2_key": "a/v1/e490eab3-29ef-4dd4-bc1d-b7d2bc022d84/d2f7dacf-2a24-4ff7-af69-f6173455de06/webinar-mes-libras.png",
-  "original_filename": "webinar-mes-libras.png",
-  "size": 15326161,
   "content_type": "image/png",
-  "created_at": "2026-12-06T21:41:19Z"
+  "created_at": "2026-12-06T21:41:19Z",
+  "original_filename": "webinar-mes-libras.png",
+  "project_id": "5965fa76-06a1-4cc6-8a7e-3bc0fa912306",
+  "r2_key": "a/v1/5965fa76-06a1-4cc6-8a7e-3bc0fa912306/d2f7dacf-2a24-4ff7-af69-f6173455de06/webinar-mes-libras.png",
+  "size": 15326161,
+  "url": "/__l5e/assets-v1/d2f7dacf-2a24-4ff7-af69-f6173455de06/webinar-mes-libras.png",
+  "version": 1
 }
