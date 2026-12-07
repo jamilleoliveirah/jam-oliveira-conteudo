@@ -12,7 +12,8 @@ const EventMedia = ({ project }: { project: EventProject }) => {
   const hasMedia = project.images.length > 0 || project.videos.length > 0;
 
   return (
-    <div className="min-w-0 space-y-5">
+    <div className="min-w-0 rounded-lg border border-accent/50 bg-accent/15 p-4 shadow-sm-colored">
+      <div aria-hidden="true" className="mb-4 flex justify-end"><span className="h-0.5 w-10 bg-secondary" /></div>
       {!hasMedia && (
         <div className="rounded-lg border-2 border-accent/30 overflow-hidden">
           <div className="aspect-[4/3] bg-accent/15 flex flex-col items-center justify-center gap-5 px-6 text-center">
@@ -30,32 +31,30 @@ const EventMedia = ({ project }: { project: EventProject }) => {
         </div>
       )}
 
-      {project.images.length > 0 && <div className="grid grid-cols-2 gap-3">
-        {project.images.map((image, index) => <Button key={image.url} variant="ghost" aria-label={`Ampliar: ${image.alt}`} onClick={() => setSelected(index)} className={`${index === 0 ? "col-span-2 aspect-[4/3]" : "aspect-square"} group relative h-auto w-full overflow-hidden rounded-lg border-2 border-accent/30 p-0 hover:border-secondary`}>
-          <img src={image.url} alt={image.alt} loading="lazy" className="h-full w-full object-contain bg-accent/10" />
-          <span className="absolute bottom-3 right-3 rounded-md bg-background p-2 text-primary shadow-sm-colored"><Maximize2 className="h-4 w-4" /></span>
-        </Button>)}
-      </div>}
-
-      {project.videos.length > 0 && <Carousel className="w-full min-w-0" opts={{ align: "start" }}>
+      {hasMedia && <Carousel className="w-full min-w-0 px-3" opts={{ align: "start" }}>
         <CarouselContent>
         {project.videos.map((video) => {
         const source = getEventVideoSource(video.url);
         if (!source) return null;
         return <CarouselItem key={video.url}><figure className="space-y-2">
-          <div className={`${source.type === "instagram" ? "h-[560px]" : "aspect-video"} overflow-hidden rounded-lg border-2 border-accent/30 bg-card`}>
+          <div className="h-[440px] overflow-hidden rounded-md border border-secondary bg-card">
             {source.type === "video" ? <video controls preload="metadata" src={source.url} aria-label={video.title} className="h-full w-full object-contain" /> :
               <iframe src={source.url} title={video.title} className="w-full h-full" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />}
           </div>
-          <figcaption className="text-sm text-muted-foreground">{video.title}</figcaption>
-          {source.type === "instagram" && <Button variant="link" asChild className="px-0"><a href={video.url} target="_blank" rel="noopener noreferrer">Ver no Instagram<ExternalLink className="ml-2 h-4 w-4" /></a></Button>}
+          <figcaption className="min-h-10 text-center text-xs text-muted-foreground">{video.title}</figcaption>
+          {source.type === "instagram" && <Button variant="link" asChild className="h-8 w-full px-0 text-xs"><a href={video.url} target="_blank" rel="noopener noreferrer">Ver no Instagram<ExternalLink className="ml-2 h-4 w-4" /></a></Button>}
         </figure></CarouselItem>;
       })}
+          {project.images.map((image, index) => <CarouselItem key={image.url}><figure className="space-y-2">
+            <Button variant="ghost" aria-label={`Ampliar: ${image.alt}`} onClick={() => setSelected(index)} className="group relative h-[440px] w-full overflow-hidden rounded-md border border-secondary bg-card p-0">
+              <img src={image.url} alt={image.alt} loading="lazy" className="h-full w-full object-contain" />
+              <span className="absolute bottom-3 right-3 rounded-md bg-background p-2 text-primary shadow-sm-colored"><Maximize2 className="h-4 w-4" /></span>
+            </Button>
+            <figcaption className="min-h-10 text-center text-xs text-muted-foreground">{image.alt}</figcaption>
+          </figure></CarouselItem>)}
         </CarouselContent>
-        <div className="flex justify-end gap-2 mt-3">
-          <CarouselPrevious className="static translate-y-0" aria-label={`Publicação anterior — ${project.mediaTitle}`} />
-          <CarouselNext className="static translate-y-0" aria-label={`Próxima publicação — ${project.mediaTitle}`} />
-        </div>
+        <CarouselPrevious className="-left-2 top-[220px] h-7 w-7 border bg-card" aria-label={`Publicação anterior — ${project.mediaTitle}`} />
+        <CarouselNext className="-right-2 top-[220px] h-7 w-7 border bg-card" aria-label={`Próxima publicação — ${project.mediaTitle}`} />
       </Carousel>}
 
       {project.links.length > 0 && <div className="flex flex-col items-start gap-2">

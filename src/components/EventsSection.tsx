@@ -11,25 +11,27 @@ const EventsSection = () => (
           <h2 id="events-title" className="text-3xl md:text-5xl font-bold mb-4 text-foreground">Eventos</h2>
           <div className="w-24 h-1.5 bg-secondary mx-auto rounded-full" />
         </div>
-        <div className="space-y-16 md:space-y-24">
+        <div className="space-y-10 md:space-y-12">
           {eventProjects.map((project, index) => (
-            <article key={project.id} aria-labelledby={`${project.id}-title`} className={index > 0 ? "border-t border-accent/40 pt-16 md:pt-20" : ""}>
-              <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-start">
+            <article key={project.id} aria-labelledby={`${project.id}-title`} className="relative overflow-hidden rounded-lg border border-accent/40 bg-card p-5 shadow-md-colored sm:p-8">
+              <span aria-hidden="true" className="pointer-events-none absolute -top-5 right-3 text-8xl font-bold leading-none text-accent/10">{String(index + 1).padStart(2, "0")}</span>
+              <div className="relative grid md:grid-cols-2 gap-8 lg:gap-12 items-start">
                 <div className="min-w-0">
-                  <h3 id={`${project.id}-title`} className="text-2xl md:text-3xl font-bold text-primary mb-5 leading-snug break-words">{project.name}</h3>
-                  <p className="text-base text-muted-foreground leading-relaxed mb-8">{project.description}</p>
-                  <h4 className="text-lg font-bold text-primary mb-5">Principais responsabilidades</h4>
-                  <ul className="space-y-4 text-sm text-muted-foreground leading-relaxed">
-                    {project.responsibilities.map((responsibility) => <li key={responsibility} className="flex items-start gap-3"><Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" /><span>{responsibility}</span></li>)}
+                  <span className="mb-3 inline-block rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">{project.label}</span>
+                  <h3 id={`${project.id}-title`} className="text-xl lg:text-2xl font-bold text-card-foreground mb-4 leading-snug break-words">{project.name}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-6">{project.description}</p>
+                  <h4 className="text-sm font-bold text-card-foreground mb-4">Principais responsabilidades</h4>
+                  <ul className="space-y-3 text-xs lg:text-sm text-muted-foreground leading-relaxed">
+                    {project.responsibilities.map((responsibility) => <li key={responsibility} className="flex items-start gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded-full bg-secondary p-0.5 text-secondary-foreground" aria-hidden="true" /><span>{responsibility}</span></li>)}
                   </ul>
-                  <div className="mt-9">
-                    <h4 className="text-lg font-bold text-primary mb-5">{project.resultsTitle}</h4>
-                    <div className="space-y-4">
-                      {project.results.map((result) => <p key={result.text} className="border-l-4 border-secondary pl-4 text-sm leading-relaxed text-muted-foreground"><strong className="block text-3xl font-bold text-primary mb-1">{result.value}</strong>{result.text.slice(result.value.length).trimStart()}</p>)}
-                    </div>
-                  </div>
                 </div>
                 <EventMedia project={project} />
+              </div>
+              <div className="relative mt-8">
+                <h4 className="text-sm font-bold text-card-foreground mb-4">{project.resultsTitle}</h4>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {project.results.map((result) => <p key={result.text} className="rounded-md border border-secondary bg-accent/15 p-4 text-xs leading-relaxed text-muted-foreground"><strong className="block text-2xl font-bold text-card-foreground mb-1">{result.value}</strong>{result.text.slice(result.value.length).trimStart()}</p>)}
+                </div>
               </div>
             </article>
           ))}

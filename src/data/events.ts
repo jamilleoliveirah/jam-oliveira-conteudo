@@ -7,6 +7,7 @@ export type EventVideo = { url: string; title: string };
 export type EventProject = {
   id: string;
   name: string;
+  label: string;
   description: string;
   responsibilities: string[];
   resultsTitle: string;
@@ -22,6 +23,7 @@ export const eventProjects: EventProject[] = [
   {
     id: "link-festival",
     name: "Link Festival 2024, 2025 e 2026",
+    label: "2024 • 2025 • 2026",
     description: "Atuei por três anos na produção do Link Festival, o maior festival de acessibilidade digital da América Latina. Em duas edições, liderei o squad de comunicação, sendo responsável pelo planejamento e pela estratégia de conteúdo do evento.",
     responsibilities: [
       "Planejamento da comunicação e estratégia de conteúdo pré, durante e pós-evento.",
@@ -54,6 +56,7 @@ export const eventProjects: EventProject[] = [
   {
     id: "webinar-hand-talk-inclua",
     name: "Webinar Hand Talk + Inclua | Intérprete de Libras nas empresas",
+    label: "Hand Talk + Inclua",
     description: "Liderei o planejamento e a execução de uma ação de geração de demanda da campanha de Mês da Libras, conectando estratégia de conteúdo, comunicação multicanal e produção de um webinar em parceria com a Inclua.",
     responsibilities: [
       "Planejamento estratégico da ação, com definição de abordagem, pautas e direcionamento de comunicação.",
