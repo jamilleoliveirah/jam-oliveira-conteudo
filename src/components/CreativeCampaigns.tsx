@@ -81,13 +81,9 @@ export default function CreativeCampaigns() {
   return <>
     {creativeCampaigns.map((campaign) => {
       const text = t.campaigns[campaign.id];
-      return <section key={campaign.id} id={`campaign-${campaign.id}`} aria-labelledby={`title-${campaign.id}`} className="bg-background px-6 py-16 md:px-12 md:py-20">
+      return <div key={campaign.id}><div className="section-divider" /><section id={`campaign-${campaign.id}`} aria-labelledby={`title-${campaign.id}`} className="bg-background px-6 py-16 md:px-12 md:py-20">
         <div className="mx-auto max-w-6xl">
-          <header className="mb-8 border-t border-accent/50 pt-8">
-            <div className="mb-5 flex items-center gap-3" aria-hidden="true">
-              <span className="h-1 w-12 bg-secondary" />
-              <span className="text-sm font-semibold text-muted-foreground">{campaign.year}</span>
-            </div>
+          <header className="mb-8">
             <h3 id={`title-${campaign.id}`} className="max-w-4xl text-2xl font-bold leading-tight text-primary md:text-3xl">{text.name}</h3>
             <p className="mt-5 max-w-5xl text-base leading-relaxed text-muted-foreground">{text.description}</p>
           </header>
@@ -100,7 +96,7 @@ export default function CreativeCampaigns() {
           </div>
           <CampaignGallery campaign={campaign} />
         </div>
-      </section>;
+      </section></div>;
     })}
   </>;
 }

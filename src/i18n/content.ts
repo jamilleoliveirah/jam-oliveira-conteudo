@@ -92,7 +92,7 @@ const pt = {
       themes: ["Identidade", "Cultura", "Resistência", "Protagonismo", "Direitos"],
     },
     libras: {
-      name: "Mês da Libras 2026 | Por trás da tecnologia",
+      name: "Mês da Libras 2026",
       description: "Como parte da campanha Mês da Libras 2026, guiada pelo mote “Libras transforma”, a série Por trás da tecnologia apresentou os especialistas e linguistas da Hand Talk que estão por trás das soluções da marca. A proposta foi humanizar a tecnologia, aproximando o público das pessoas, dos conhecimentos e do trabalho envolvidos no desenvolvimento dessas soluções.",
       concept: "Por trás da tecnologia",
       themes: [],
@@ -337,7 +337,7 @@ const en: typeof pt = {
       themes: ["Identity", "Culture", "Resistance", "Agency", "Rights"],
     },
     libras: {
-      name: "Brazilian Sign Language Month 2026 | Behind the Technology",
+      name: "Brazilian Sign Language Month 2026",
       description: "Part of the 2026 Brazilian Sign Language (Libras) Month campaign, built around the theme “Libras transforms”, Behind the Technology introduced the Hand Talk specialists and linguists who help create the brand's solutions. The series put a human face on technology, bringing audiences closer to the people, expertise, and work behind it.",
       concept: "Behind the Technology",
       themes: [],
