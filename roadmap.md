@@ -11,3 +11,8 @@
 - [x] Botão "EN English" na barra superior, à esquerda de Meus Trabalhos.
 - [x] Tradução completa do site (menu, seções, eventos, rodapé).
 - [x] Verificar troca de idioma no computador e no celular.
+
+# Novas campanhas
+- [x] Incluir conteúdo bilíngue e links na ordem enviada para Setembro Surdo e Mês da Libras.
+- [x] Criar apresentação editorial com conceito em destaque e galerias de três vídeos no computador.
+- [x] Verificar paginação, ordem dos projetos e apresentação no computador e celular.

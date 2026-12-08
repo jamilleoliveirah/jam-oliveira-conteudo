@@ -3,6 +3,7 @@ import { LangProvider } from "@/i18n/lang";
 import Hero from "@/components/Hero";
 import ProjectsSection from "@/components/ProjectsSection";
 import GaadCampaign from "@/components/GaadCampaign";
+import CreativeCampaigns from "@/components/CreativeCampaigns";
 import BlogSection from "@/components/BlogSection";
 import EditorialSection from "@/components/EditorialSection";
 import EmailMarketingSection from "@/components/EmailMarketingSection";
@@ -22,6 +23,7 @@ const Index = () => {
         <div id="projetos">
           <ProjectsSection />
           <GaadCampaign />
+          <CreativeCampaigns />
         </div>
         <div id="blog">
           <BlogSection />
