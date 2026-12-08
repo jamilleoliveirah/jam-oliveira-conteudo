@@ -25,7 +25,7 @@ export const creativeCampaigns: CreativeCampaign[] = [
     desktopGroupSize: 3,
     videos: [
       "https://www.instagram.com/p/DW6wiT8gX_b/",
-      "https://www.instagram.com/p/DW9GXOjCQBG/",
+      "https://www.instagram.com/p/DXJ8bF5iQ7b/",
       "https://www.instagram.com/p/DXpNj1FgoWT/",
     ],
   },

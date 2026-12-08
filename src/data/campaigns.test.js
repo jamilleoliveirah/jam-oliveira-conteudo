@@ -25,7 +25,7 @@ describe("curated campaign galleries", () => {
     expect(campaign.videos.length / campaign.desktopGroupSize).toBe(1);
     expect(campaign.videos.map(url => getEventVideoSource(url)?.url)).toEqual([
       "https://www.instagram.com/p/DW6wiT8gX_b/embed/",
-      "https://www.instagram.com/p/DW9GXOjCQBG/embed/",
+      "https://www.instagram.com/p/DXJ8bF5iQ7b/embed/",
       "https://www.instagram.com/p/DXpNj1FgoWT/embed/",
     ]);
   });
