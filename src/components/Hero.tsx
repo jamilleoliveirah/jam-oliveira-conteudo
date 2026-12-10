@@ -1,4 +1,4 @@
-import profilePhoto from "@/assets/jamile-profile-sorriso.png.asset.json";
+import profilePhoto from "@/assets/jamile-profile-sorriso.png";
 import { useContent } from "@/i18n/content";
 
 const Hero = () => {
@@ -13,7 +13,7 @@ const Hero = () => {
       <div className="max-w-4xl mx-auto text-center relative z-10">
         <div className="mb-6 relative inline-block">
           <div className="absolute inset-0 bg-secondary/20 rounded-full blur-2xl"></div>
-          <img src={profilePhoto.url} alt={t.hero.photoAlt} className="w-32 h-32 md:w-40 md:h-40 rounded-full mx-auto object-cover shadow-lg-colored border-4 border-secondary animate-scale-in relative" />
+          <img src={profilePhoto} alt={t.hero.photoAlt} className="w-32 h-32 md:w-40 md:h-40 rounded-full mx-auto object-cover shadow-lg-colored border-4 border-secondary animate-scale-in relative" />
         </div>
         <h1 className="text-4xl md:text-6xl font-bold mb-3 text-foreground">
           Jamile Oliveira

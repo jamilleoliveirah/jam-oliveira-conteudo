@@ -1,6 +1,6 @@
-import webinarLanding from "@/assets/events/webinar-mes-libras.png.asset.json";
-import linkPlanning from "@/assets/events/link-planejamento.png.asset.json";
-import linkSchedule from "@/assets/events/link-cronograma.png.asset.json";
+import webinarLanding from "@/assets/events/webinar-mes-libras.png";
+import linkPlanning from "@/assets/events/link-planejamento.png";
+import linkSchedule from "@/assets/events/link-cronograma.png";
 import type { Lang } from "@/i18n/lang";
 
 export type Localized = Record<Lang, string>;
@@ -89,14 +89,14 @@ export const eventProjects: EventProject[] = [
     },
     images: [
       {
-        url: linkPlanning.url,
+        url: linkPlanning,
         alt: {
           pt: "Link Festival — acompanhamento do plano de comunicação",
           en: "Link Festival — communication plan tracking",
         },
       },
       {
-        url: linkSchedule.url,
+        url: linkSchedule,
         alt: {
           pt: "Link Festival — cronograma de comunicação de outubro de 2026",
           en: "Link Festival — October 2026 communication schedule",
@@ -193,7 +193,7 @@ export const eventProjects: EventProject[] = [
     },
     images: [
       {
-        url: webinarLanding.url,
+        url: webinarLanding,
         alt: {
           pt: "Landing page do webinar Hand Talk + Inclua — Intérprete de Libras nas empresas",
           en: "Webinar landing page Hand Talk + Inclua — Sign Language interpreters in companies",

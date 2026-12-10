@@ -16,3 +16,10 @@
 - [x] Incluir conteúdo bilíngue e links na ordem enviada para Setembro Surdo e Mês da Libras.
 - [x] Criar apresentação editorial com conceito em destaque e galerias de três vídeos no computador.
 - [x] Verificar paginação, ordem dos projetos e apresentação no computador e celular.
+
+# Publicar pelo GitHub no domínio próprio
+- [x] Copiar as quatro imagens do armazenamento do Lovable para dentro do projeto.
+- [x] Preparar a publicação automática no GitHub Pages e a página de rota desconhecida.
+- [ ] Confirmar o final do domínio e ajustar public/CNAME.
+- [ ] Confirmar o nome de usuário do GitHub para as instruções de DNS.
+- [ ] Conferir o site publicado no domínio.
