@@ -46,4 +46,7 @@ site é publicado na raiz — que é o caso de um domínio próprio.
 
 - As imagens do site hoje estão dentro do projeto; nenhuma depende do Lovable.
 - O site continua editável aqui. Cada mudança sincronizada com o GitHub republica.
+- A prévia que aparece ao compartilhar o link (WhatsApp, Instagram) usa
+  `public/og-image.jpg`. Se o site ficar em subendereço, troque
+  `https://jamileoliveira.com/og-image.jpg` em `index.html` pelo endereço completo.
 - Se o endereço final for outro, ajuste `public/CNAME` e o campo **Custom domain**.

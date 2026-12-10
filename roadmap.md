@@ -22,4 +22,5 @@
 - [x] Preparar a publicação automática no GitHub Pages e a página de rota desconhecida.
 - [x] Confirmar o final do domínio e ajustar public/CNAME.
 - [x] Confirmar o nome de usuário do GitHub para as instruções de DNS.
+- [x] Criar a imagem de prévia do site para compartilhamento e tirar as marcas do Lovable do cabeçalho.
 - [ ] Conferir o site publicado no domínio.
