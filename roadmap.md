@@ -20,6 +20,6 @@
 # Publicar pelo GitHub no domínio próprio
 - [x] Copiar as quatro imagens do armazenamento do Lovable para dentro do projeto.
 - [x] Preparar a publicação automática no GitHub Pages e a página de rota desconhecida.
-- [ ] Confirmar o final do domínio e ajustar public/CNAME.
-- [ ] Confirmar o nome de usuário do GitHub para as instruções de DNS.
+- [x] Confirmar o final do domínio e ajustar public/CNAME.
+- [x] Confirmar o nome de usuário do GitHub para as instruções de DNS.
 - [ ] Conferir o site publicado no domínio.
