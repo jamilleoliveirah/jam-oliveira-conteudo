@@ -11,6 +11,7 @@ O domínio configurado é **jamileoliveira.com** (arquivo `public/CNAME`).
 1. Abra **Project settings → Git**.
 2. Conecte sua conta do GitHub e crie o repositório deste projeto.
 3. O repositório é criado novo e privado; o conteúdo é enviado automaticamente.
+   Ele fica em `github.com/jamilleoliveirah/nome-do-repositorio`.
 
 ## 2. Ativar a publicação no GitHub
 
@@ -31,13 +32,13 @@ Depois, no provedor onde o domínio foi comprado, adicione:
 | A      | @     | 185.199.109.153                |
 | A      | @     | 185.199.110.153                |
 | A      | @     | 185.199.111.153                |
-| CNAME  | www   | seu-usuario.github.io          |
+| CNAME  | www   | jamilleoliveirah.github.io     |
 
 O certificado HTTPS é emitido pelo GitHub quando os registros acima já estão no ar.
 
 ## 4. Publicar de um subendereço (opcional)
 
-Se o site ficar em `seu-usuario.github.io/nome-do-repositorio`, defina a variável
+Se o site ficar em `jamilleoliveirah.github.io/nome-do-repositorio`, defina a variável
 `VITE_BASE` como `/nome-do-repositorio/` na etapa de build do workflow. Sem ela, o
 site é publicado na raiz — que é o caso de um domínio próprio.
 
