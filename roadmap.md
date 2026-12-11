@@ -23,4 +23,8 @@
 - [x] Confirmar o final do domínio e ajustar public/CNAME.
 - [x] Confirmar o nome de usuário do GitHub para as instruções de DNS.
 - [x] Criar a imagem de prévia do site para compartilhamento e tirar as marcas do Lovable do cabeçalho.
-- [ ] Conferir o site publicado no domínio.
+- [x] Conferir o site publicado no domínio.
+
+# Atualização do domínio e acesso no Lovable
+- [x] Atualizar o domínio usado na publicação automática.
+- [x] Verificar que o endereço antigo abre a página inicial e que a prévia continua funcionando.
